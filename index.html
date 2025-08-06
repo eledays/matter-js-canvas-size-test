@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Test</title>
+  <style>
+    * { margin: 0; padding: 0; }
+    body { overflow: hidden; background: #000000; }
+    canvas { display: block; }
+    p {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        color: white;
+        font-family: Arial, sans-serif;
+        font-size: 4rem;
+    }
+  </style>
+</head>
+<body>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script>
+    const { Engine, Render, Runner, World, Bodies, Body } = Matter;
+
+    const engine = Engine.create();
+    const { world } = engine;
+
+    const realWidth = window.visualViewport.width;
+    const realHeight = window.visualViewport.height;
+
+    const devicePixelRatio = window.devicePixelRatio || 1;
+    const width = realWidth * devicePixelRatio;
+    const height = realHeight * devicePixelRatio;
+
+    const render = Render.create({
+        element: document.body,
+        engine: engine,
+        options: {
+            width: width,
+            height: height,
+            // pixelRatio: 1, 
+            wireframes: false,
+            background: '#FFB2B2',
+            hasBounds: true
+        }
+    });
+
+    document.body.innerHTML += `
+    <p>      <strong>Width:</strong> ${realWidth} px<br>
+      <strong>Height:</strong> ${realHeight} px<br>
+      <strong>Device Pixel Ratio:</strong> ${devicePixelRatio}<br>
+      <strong>Canvas Width:</strong> ${width} px<br>
+      <strong>Canvas Height:</strong> ${height} px
+    </p>
+    `;
+  </script>
+</body>
+</html>
